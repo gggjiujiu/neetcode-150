@@ -1,40 +1,35 @@
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class EncodeAndDecodeStrings {
+  // Time complexity: O(m + n)
+  // Space complexity: O(m + n)
+  // m: the total length of all strings
+  // n: the number of strings
   public String encode(List<String> strs) {
-    String encodedStr = "";
+    StringBuilder encodedStrs = new StringBuilder();
     for (String str : strs) {
-      encodedStr = encodedStr + str.length() + "#" + str;
+      encodedStrs.append(str.length()).append("#").append(str);
     }
-    return encodedStr;
+    return encodedStrs.toString();
   }
 
+  // Time complexity: O(m + n)
+  // Space complexity: O(m + n)
+  // m: the total length of all strings
+  // n: the number of strings
   public List<String> decode(String str) {
     List<String> strs = new ArrayList<>();
-    String strLen = "";
-    for (int i = 0; i < str.length(); i++) {
-      char c = str.charAt(i);
-      if (c == '#') {
-        int len = transferStrLenToNum(strLen);
-        strs.add(str.substring(i + 1, i + len + 1));
-        i = i + len;
-        strLen = "";
-      } else {
-        strLen = strLen + c;
-      }
+    int i = 0;
+    while (i < str.length()) {
+      int j = i;
+      while (str.charAt(j) != '#') j++;
+      int strLen = Integer.parseInt(str.substring(i, j));
+      i = j + strLen + 1;
+      strs.add(str.substring(j + 1, i));
     }
-
     return strs;
-  }
-
-  public int transferStrLenToNum(String strLen) {
-    int len = 0;
-    for (int i = 0; i < strLen.length(); i++) {
-      char num = strLen.charAt(strLen.length() - 1 - i);
-      len += (num - '0') * ((int) Math.pow(10, i));
-    }
-    return len;
   }
 
   public static void main(String[] args) {
