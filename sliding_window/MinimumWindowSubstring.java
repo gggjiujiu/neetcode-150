@@ -2,6 +2,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MinimumWindowSubstring {
+  // Time complexity: O(n), where n is the length of s and m is the length of t.
+  // If m > n, we return immediately. Otherwise, building countT takes O(m),
+  // and left and right each move at most n times, so O(m + 2n) = O(n).
+  // Space complexity: O(k), where k is the number of distinct characters across s and t.
   public String minWindow(String s, String t) {
     if (s.length() < t.length())
       return "";
